@@ -10,11 +10,15 @@
   <main>
     <h1>Crawl đáp án</h1>
     <button id="start" class="primary">Start crawl</button>
+    <button id="stop" class="stop" disabled>Dừng</button>
     <p id="status" role="status">Mở trang câu hỏi rồi bấm Start crawl.</p>
     <section id="result-section" hidden>
       <div class="result-heading">
         <h2>Đã lưu <span id="count">0</span> câu</h2>
-        <button id="copy" class="copy">Sao chép</button>
+        <div class="result-actions">
+          <button id="copy" class="copy">Sao chép</button>
+          <button id="clear" class="clear">Xóa</button>
+        </div>
       </div>
       <textarea id="result" readonly spellcheck="false" aria-label="Dữ liệu câu hỏi và đáp án"></textarea>
     </section>

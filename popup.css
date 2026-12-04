@@ -11,9 +11,12 @@ h2 { margin: 0; font-size: 14px; }
 button { min-height: 36px; border: 0; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
 button:disabled { cursor: default; opacity: .55; }
 .primary { width: 100%; color: white; background: #1677d2; }
+.stop { width: 100%; margin-top: 8px; color: #991b1b; background: #fee2e2; }
 #status { min-height: 38px; margin: 10px 0; color: #334155; }
 .hint { margin: 10px 0 0; color: #64748b; font-size: 12px; }
 #result-section { border-top: 1px solid #e2e8f0; padding-top: 10px; }
 .result-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.result-actions { display: flex; gap: 6px; }
 .copy { padding: 0 12px; color: #1d4ed8; background: #eff6ff; }
+.clear { padding: 0 12px; color: #991b1b; background: #fee2e2; }
 textarea { display: block; width: 100%; height: 230px; resize: vertical; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; color: #1f2937; background: #f8fafc; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }

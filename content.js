@@ -4,6 +4,8 @@
 
   let stopped = true;
   let runId = 0;
+  let currentItems = [];
+  let activeTabId = null;
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const normalize = (value) => (value || "")
     .normalize("NFC")
@@ -18,7 +20,7 @@
   }
 
   async function saveState(status, items, running) {
-    const state = { status, items, running, updatedAt: Date.now() };
+    const state = { status, items, running, tabId: activeTabId, updatedAt: Date.now() };
     await chrome.storage.local.set({ quizCrawlerState: state });
     chrome.runtime.sendMessage({ type: "QUIZ_CRAWLER_STATE", state }).catch(() => {});
   }
@@ -122,10 +124,12 @@
     return "";
   }
 
-  async function run() {
+  async function run(tabId) {
     stopped = false;
     const id = ++runId;
-    const items = [];
+    activeTabId = tabId;
+    currentItems = [];
+    const items = currentItems;
     const seen = new Set();
     await saveState("Đang crawl câu hỏi đầu tiên…", items, true);
 
@@ -152,6 +156,7 @@
         else first.element.click();
 
         const answer = await waitForAnswer(previousAnswer, id);
+        if (stopped || id !== runId) return;
         if (!answer) {
           await saveState(`Không tìm thấy “Câu trả lời chính xác là:” cho câu ${items.length + 1}. Đã dừng.`, items, false);
           stopped = true;
@@ -192,11 +197,11 @@
   }
 
   chrome.runtime.onMessage.addListener((message) => {
-    if (message?.type === "QUIZ_CRAWLER_START") run();
+    if (message?.type === "QUIZ_CRAWLER_START") run(message.tabId);
     if (message?.type === "QUIZ_CRAWLER_STOP") {
       stopped = true;
       runId++;
-      saveState("Đã dừng crawl theo yêu cầu.", [], false);
+      saveState(`Đã dừng crawl. Đã giữ lại ${currentItems.length} câu đã lưu.`, currentItems, false);
     }
   });
 })();

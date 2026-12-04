@@ -9,7 +9,7 @@ Extension Chrome Manifest V3 để lưu câu hỏi và đáp án chính xác t�
 3. Chọn **Load unpacked** và trỏ đến thư mục này.
 4. Mở trang luyện thi, bấm icon extension, rồi bấm **Start crawl**.
 
-Extension chọn lựa chọn đầu tiên cho mỗi câu để trang hiện phần **Câu trả lời chính xác là:**, sau đó lưu câu hỏi cùng đáp án và bấm **Tiếp**. Khi không còn nút **Tiếp**, quá trình kết thúc. Mở lại popup để xem kết quả; bấm **Sao chép** để lấy dữ liệu dạng mảng JavaScript. Tiền tố số như `1-` trong đáp án được bỏ đi.
+Extension chọn lựa chọn đầu tiên cho mỗi câu để trang hiện phần **Câu trả lời chính xác là:**, sau đó lưu câu hỏi cùng đáp án và bấm **Tiếp**. Nút **Dừng** trong popup ngắt quá trình thủ công và giữ lại các câu đã lưu. Khi không còn nút **Tiếp**, quá trình tự kết thúc. Mở lại popup để xem kết quả; bấm **Sao chép** để lấy dữ liệu dạng mảng JavaScript. Tiền tố số như `1-` trong đáp án được bỏ đi.
 
 ## Lưu ý
 
