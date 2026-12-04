@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Crawl đáp án luyện thi",
+  "version": "0.1.0",
+  "description": "Lưu câu hỏi và đáp án chính xác từ bài luyện thi đang mở.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "Crawl đáp án",
+    "default_popup": "popup.html"
+  }
+}
