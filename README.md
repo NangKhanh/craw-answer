@@ -1,6 +1,7 @@
 # Crawl đáp án luyện thi
 
-Extension Chrome Manifest V3 để lưu câu hỏi và đáp án chính xác từ trang luyện thi đang mở.
+Extension Chrome Manifest V3 chạy cục bộ chỉ phục vụ mục đích nghiên cứu và thử nghiệm tính bảo mật trang web, chưa và sẽ méo bao giờ phát hành lên Chrome Web Store.
+Vậy nên nếu như bạn dùng trong các trường hợp khác bạn phải hoàn toàn chịu trách nghiệm hành vi của mình
 
 ## Cài đặt
 
