@@ -9,8 +9,8 @@ const clearButton = document.querySelector("#clear");
 let currentState = {};
 
 function toSource(data = []) {
-  const rows = data.map(({ question, answer }) =>
-    `  {\n    question: ${JSON.stringify(question)},\n    answer: ${JSON.stringify(answer)}\n  }`
+  const rows = data.map(({ question, answer, imageUrl }) =>
+    `  {\n    question: ${JSON.stringify(question)},\n    answer: ${JSON.stringify(answer)},\n    imageUrl: ${JSON.stringify(imageUrl ?? null)}\n  }`
   );
   return rows.length ? `[\n${rows.join(",\n")}\n]` : "[]";
 }

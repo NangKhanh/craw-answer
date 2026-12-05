@@ -25,6 +25,32 @@
     chrome.runtime.sendMessage({ type: "QUIZ_CRAWLER_STATE", state }).catch(() => {});
   }
 
+  function findQuestionImage(element) {
+    let container = element;
+    let nearestImageUrl = null;
+    for (let depth = 0; container && depth <= 6; depth++, container = container.parentElement) {
+      const images = [
+        ...(container.matches?.("img") ? [container] : []),
+        ...container.querySelectorAll("img")
+      ].filter(visible);
+      for (const image of images) {
+        const url = image.currentSrc || image.getAttribute("data-src") || image.src;
+        if (!url) continue;
+        nearestImageUrl ||= url;
+        const bounds = image.getBoundingClientRect();
+        if (Math.max(image.naturalWidth, bounds.width) >= 80 && Math.max(image.naturalHeight, bounds.height) >= 60) {
+          return url;
+        }
+      }
+    }
+    return nearestImageUrl;
+  }
+
+  function questionKey(question) {
+    if (!question) return "";
+    return `${normalize(question.text)}\u0000${question.imageUrl || ""}`;
+  }
+
   function findQuestion() {
     const selector = [
       "[class*=question]", "[id*=question]", "h1", "h2", "h3", "p"
@@ -36,7 +62,7 @@
         const lines = text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
         const className = typeof element.className === "string" ? element.className : "";
         const questionClass = /question/i.test(`${className} ${element.id || ""}`);
-        return { text, lines, questionClass, tag: element.tagName };
+        return { text, lines, questionClass, tag: element.tagName, element };
       })
       .filter(({ text, lines }) => text.length >= 20 && text.length <= 1200 && lines.length <= 3)
       .filter(({ text }) => !/câu trả lời chính xác là|phản hồi:/i.test(text))
@@ -47,7 +73,11 @@
         (item.tag === "P" || /^H[1-3]$/.test(item.tag) ? 2000 : 0) - item.text.length;
       return score(b) - score(a);
     });
-    return candidates[0]?.text || "";
+    const candidate = candidates[0];
+    return candidate ? {
+      text: candidate.text,
+      imageUrl: findQuestionImage(candidate.element)
+    } : null;
   }
 
   function findAnswerOptions() {
@@ -141,8 +171,8 @@
         return;
       }
 
-      const questionKey = normalize(question);
-      if (!seen.has(questionKey)) {
+      const questionKeyValue = questionKey(question);
+      if (!seen.has(questionKeyValue)) {
         const options = findAnswerOptions();
         if (!options.length) {
           await saveState(`Không tìm thấy lựa chọn cho câu ${items.length + 1}. Đã dừng.`, items, false);
@@ -162,8 +192,8 @@
           stopped = true;
           return;
         }
-        items.push({ question, answer });
-        seen.add(questionKey);
+        items.push({ question: question.text, answer, imageUrl: question.imageUrl });
+        seen.add(questionKeyValue);
         await saveState(`Đã lưu ${items.length} câu.`, items, true);
       } else {
         await wait(300);
@@ -182,12 +212,12 @@
       }
 
       nextButton.click();
-      const oldQuestion = questionKey;
+      const oldQuestion = questionKeyValue;
       const deadline = Date.now() + 7000;
-      while (!stopped && id === runId && Date.now() < deadline && normalize(findQuestion()) === oldQuestion) {
+      while (!stopped && id === runId && Date.now() < deadline && questionKey(findQuestion()) === oldQuestion) {
         await wait(200);
       }
-      if (normalize(findQuestion()) === oldQuestion) {
+      if (questionKey(findQuestion()) === oldQuestion) {
         await saveState("Đã bấm Tiếp nhưng câu hỏi không thay đổi. Đã dừng.", items, false);
         stopped = true;
         return;

@@ -10,7 +10,7 @@ Vậy nên nếu như bạn dùng trong các trường hợp khác bạn phải 
 3. Chọn **Load unpacked** và trỏ đến thư mục này.
 4. Mở trang luyện thi, bấm icon extension, rồi bấm **Start crawl**.
 
-Extension chọn lựa chọn đầu tiên cho mỗi câu để trang hiện phần **Câu trả lời chính xác là:**, sau đó lưu câu hỏi cùng đáp án và bấm **Tiếp**. Nút **Dừng** trong popup ngắt quá trình thủ công và giữ lại các câu đã lưu. Khi không còn nút **Tiếp**, quá trình tự kết thúc. Mở lại popup để xem kết quả; bấm **Sao chép** để lấy dữ liệu dạng mảng JavaScript. Tiền tố số như `1-` trong đáp án được bỏ đi.
+Extension chọn lựa chọn đầu tiên cho mỗi câu để trang hiện phần **Câu trả lời chính xác là:**, sau đó lưu câu hỏi, đáp án và URL ảnh (`imageUrl`) rồi bấm **Tiếp**. Nếu câu hỏi không có ảnh, `imageUrl` là `null`; các câu giống chữ nhưng khác ảnh vẫn được nhận diện riêng. Nút **Dừng** trong popup ngắt quá trình thủ công và giữ lại các câu đã lưu. Khi không còn nút **Tiếp**, quá trình tự kết thúc. Mở lại popup để xem kết quả; bấm **Sao chép** để lấy dữ liệu dạng mảng JavaScript. Tiền tố số như `1-` trong đáp án được bỏ đi.
 
 ## Lưu ý
 
